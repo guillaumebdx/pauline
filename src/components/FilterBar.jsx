@@ -40,42 +40,52 @@ export default function FilterBar({
   resultCount,
 }) {
   return (
-    <div className="space-y-5">
-      {/* Gender row */}
-      <div className="flex gap-3 flex-wrap">
-        {GENDER_OPTIONS.map((opt) => (
-          <Pill key={opt.value} active={gender === opt.value} onClick={() => onGenderChange(opt.value)}>
-            {opt.label}
-          </Pill>
-        ))}
+    <div className="space-y-6">
+      {/* Gender */}
+      <div>
+        <p className="text-xs tracking-[0.2em] uppercase text-[#B8B4AA]/40 mb-3">Genre</p>
+        <div className="flex gap-3 flex-wrap">
+          {GENDER_OPTIONS.map((opt) => (
+            <Pill key={opt.value} active={gender === opt.value} onClick={() => onGenderChange(opt.value)}>
+              {opt.label}
+            </Pill>
+          ))}
+        </div>
       </div>
 
-      {/* Gamme + Famille row */}
-      <div className="flex flex-wrap items-center gap-3">
-        {GAMME_OPTIONS.map((opt) => (
-          <Pill key={opt.value} active={gamme === opt.value} onClick={() => onGammeChange(opt.value)}>
-            {opt.label}
-          </Pill>
-        ))}
+      {/* Gamme */}
+      <div>
+        <p className="text-xs tracking-[0.2em] uppercase text-[#B8B4AA]/40 mb-3">Gamme</p>
+        <div className="flex flex-wrap items-center gap-3">
+          {GAMME_OPTIONS.map((opt) => (
+            <Pill key={opt.value} active={gamme === opt.value} onClick={() => onGammeChange(opt.value)}>
+              {opt.label}
+            </Pill>
+          ))}
+        </div>
+      </div>
 
-        {familleOptions.length > 0 && (
-          <div className="relative">
+      {/* Famille olfactive */}
+      {familleOptions.length > 0 && (
+        <div>
+          <p className="text-xs tracking-[0.2em] uppercase text-[#B8B4AA]/40 mb-3">Famille olfactive</p>
+          <div className="relative inline-block">
             <select
               value={famille}
               onChange={(e) => onFamilleChange(e.target.value)}
               className="px-6 py-2.5 pr-11 bg-transparent border border-[#C6A75E]/25 rounded-full text-base text-[#B8B4AA] hover:border-[#C6A75E]/60 focus:border-[#C6A75E]/60 transition-colors appearance-none cursor-pointer"
             >
-              <option value="all">Famille olfactive</option>
+              <option value="all">Toutes les familles olfactives</option>
               {familleOptions.map((f) => (
                 <option key={f} value={f}>{f}</option>
               ))}
             </select>
             <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#C6A75E]/50 pointer-events-none" />
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Result count — separate line */}
+      {/* Result count */}
       <p className="text-sm text-[#C6A75E]/60 font-light">
         {resultCount} parfum{resultCount > 1 ? 's' : ''} trouvé{resultCount > 1 ? 's' : ''}
       </p>

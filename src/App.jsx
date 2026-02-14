@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import { ChevronUp } from 'lucide-react';
 import { products } from './data/products';
 import Header from './components/Header';
 import SearchBar from './components/SearchBar';
@@ -22,10 +23,16 @@ function App() {
   const [gamme, setGamme] = useState('all');
   const [famille, setFamille] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const debounceRef = useRef(null);
 
   const handleSearch = useCallback((value) => {
     setSearch(value);
+    if (value.trim()) {
+      setGender('all');
+      setGamme('all');
+      setFamille('all');
+    }
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       setDebouncedSearch(value);
@@ -40,6 +47,12 @@ function App() {
     }
     return () => { document.body.style.overflow = ''; };
   }, [selectedProduct]);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = normalize(debouncedSearch.trim());
@@ -131,6 +144,16 @@ function App() {
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
         />
+      )}
+
+      {/* Scroll to top */}
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 flex items-center justify-center rounded-full bg-[#C6A75E] text-[#0F0F10] shadow-lg hover:bg-[#E7C98F] transition-colors cursor-pointer"
+        >
+          <ChevronUp className="w-6 h-6" />
+        </button>
       )}
     </div>
   );
