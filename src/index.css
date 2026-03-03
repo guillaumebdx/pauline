@@ -112,3 +112,80 @@ select:focus {
 .hero-scroll-line {
   animation: scrollLine 2.5s ease-in-out 2s infinite;
 }
+
+/* Gold floating particles */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-5vh) translateX(0) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(30px) scale(0.3);
+    opacity: 0;
+  }
+}
+.hero-particle {
+  animation: particleRise linear infinite;
+}
+
+/* ===== CARD SHINE EFFECT ===== */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(198, 167, 94, 0.06) 45%,
+    rgba(198, 167, 94, 0.12) 50%,
+    rgba(198, 167, 94, 0.06) 55%,
+    transparent 70%
+  );
+  transform: translateX(-150%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.card-shine:hover::after {
+  animation: cardShine 0.7s ease-out forwards;
+}
+@keyframes cardShine {
+  0% { transform: translateX(-150%); }
+  100% { transform: translateX(150%); }
+}
+
+/* ===== PRESTIGE CARD PARTICLES ===== */
+@keyframes prestigeParticle {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(10px) scale(0.2);
+  }
+}
+.prestige-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: prestigeParticle linear infinite;
+}

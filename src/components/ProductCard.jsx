@@ -1,5 +1,14 @@
 import { PRICING } from '../data/products';
 
+const PRESTIGE_PARTICLES = Array.from({ length: 6 }, (_, i) => ({
+  id: i,
+  left: `${10 + Math.random() * 80}%`,
+  size: 1.5 + Math.random() * 2,
+  delay: Math.random() * 6,
+  duration: 4 + Math.random() * 4,
+  opacity: 0.2 + Math.random() * 0.3,
+}));
+
 export default function ProductCard({ product, onClick, index = 0 }) {
   const pricing = PRICING[product.gamme];
   const isPrestige = product.gamme === 'prestige';
@@ -9,10 +18,27 @@ export default function ProductCard({ product, onClick, index = 0 }) {
   return (
     <button
       onClick={() => onClick(product)}
-      className="w-full text-left group animate-fade-in-up"
+      className="card-shine w-full text-left group animate-fade-in-up rounded-2xl"
       style={{ animationDelay: `${Math.min(index * 60, 600)}ms` }}
     >
       <div className="relative bg-[#17171A] rounded-2xl p-6 md:p-7 border border-transparent hover:border-[#C6A75E]/20 transition-all duration-500 group-hover:shadow-[0_8px_40px_-12px_rgba(198,167,94,0.15)]">
+
+        {/* Prestige floating particles */}
+        {isPrestige && PRESTIGE_PARTICLES.map((p) => (
+          <div
+            key={p.id}
+            className="prestige-particle"
+            style={{
+              left: p.left,
+              bottom: '10%',
+              width: p.size,
+              height: p.size,
+              background: `radial-gradient(circle, rgba(198,167,94,${p.opacity}), transparent)`,
+              animationDelay: `${p.delay}s`,
+              animationDuration: `${p.duration}s`,
+            }}
+          />
+        ))}
 
         {/* Badges top-right */}
         <div className="flex items-center gap-2 mb-5">
