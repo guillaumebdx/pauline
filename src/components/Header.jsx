@@ -1,26 +1,61 @@
+import parfumImg from '../assets/parfum.png';
+
 export default function Header() {
   return (
-    <header className="relative overflow-hidden">
-      {/* Subtle radial glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#C6A75E]/[0.04] rounded-full blur-[120px]" />
+    <header className="relative overflow-hidden min-h-[85vh] md:min-h-[90vh] flex items-center justify-center">
+      {/* Background glow layers — using radial gradients instead of blur to avoid GPU banding artifacts */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] hero-glow-pulse"
+          style={{ background: 'radial-gradient(circle, rgba(198,167,94,0.08) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] hero-glow-pulse-slow"
+          style={{ background: 'radial-gradient(circle, rgba(231,201,143,0.06) 0%, transparent 65%)' }}
+        />
       </div>
 
-      <div className="relative px-6 pt-16 pb-12 md:pt-24 md:pb-16 text-center max-w-2xl mx-auto">
-        <h1 className="font-display text-6xl md:text-8xl font-medium leading-[0.9] mb-2 text-[#F4F1EA]">
-          La Parfumerie
-        </h1>
-        <h1 className="font-display text-5xl md:text-7xl italic text-[#C6A75E] font-light mb-8">
-          de Pauline
-        </h1>
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-6 text-center">
+        {/* Title — appears first */}
+        <div className="hero-fade-in">
+          <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-medium leading-[0.85] mb-1 text-[#F4F1EA]">
+            La Parfumerie
+          </h1>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl italic text-[#C6A75E] font-light mb-8 md:mb-10">
+            de Pauline
+          </h1>
+        </div>
 
-        <p className="text-[#B8B4AA] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
-          Créations inspirées des grandes maisons françaises.
-        </p>
+        {/* Bottle image — floats gently */}
+        <div className="hero-fade-in-delay-1 mb-8 md:mb-10">
+          <div className="relative mx-auto w-48 sm:w-56 md:w-72 hero-float">
+            {/* Glow ring under bottle */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 md:w-56 h-6 bg-[#C6A75E]/20 rounded-full blur-xl" />
+            <img
+              src={parfumImg}
+              alt="Parfum"
+              className="relative w-full h-auto drop-shadow-[0_20px_60px_rgba(198,167,94,0.3)]"
+              style={{ mixBlendMode: 'lighten' }}
+            />
+          </div>
+        </div>
+
+        {/* Tagline */}
+        <div className="hero-fade-in-delay-2">
+          <p className="text-[#B8B4AA] text-base md:text-xl font-light max-w-md mx-auto leading-relaxed mb-6">
+            Créations inspirées des grandes maisons françaises.
+          </p>
+
+          {/* Scroll hint */}
+          <div className="flex flex-col items-center gap-2 hero-fade-in-delay-3">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-[#C6A75E]/30">Découvrir</span>
+            <div className="w-px h-8 bg-gradient-to-b from-[#C6A75E]/40 to-transparent hero-scroll-line" />
+          </div>
+        </div>
       </div>
 
       {/* Bottom separator */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#C6A75E]/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C6A75E]/20 to-transparent" />
     </header>
   );
 }
