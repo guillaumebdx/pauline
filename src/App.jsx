@@ -6,6 +6,7 @@ import SearchBar from './components/SearchBar';
 import FilterBar from './components/FilterBar';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
+import AutresProduits from './components/AutresProduits';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
@@ -136,6 +137,7 @@ function App() {
         )}
       </main>
 
+      <AutresProduits />
       <ContactSection />
       <Footer />
 
